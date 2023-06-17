@@ -45,7 +45,7 @@ function basic_entity_plus_entity_property_info_alter(&$info) {
  * Implements hook_basic_entity_plus_type_insert().
  */
 function basic_entity_plus_basic_entity_plus_type_insert($basic_entity_plus_type) {
-  i18n_string_object_update('basic_entity_plus', $basic_entity_plus_type);
+  i18n_string_object_update('basic_entity_plus_type', $basic_entity_plus_type);
 }
 
 /**
@@ -56,7 +56,7 @@ function basic_entity_plus_basic_entity_plus_type_update($basic_entity_plus_type
   if ($basic_entity_plus_type->original->type != $basic_entity_plus_type->type) {
     i18n_string_update_context("basic_entity_plus:basic_entity_plus_type:{$basic_entity_plus_type->original->type}:*", "basic_entity_plus:basic_entity_plus_type:{$basic_entity_plus_type->type}:*");
   }
-  i18n_string_object_update('basic_entity_plustype', $basic_entity_plus_type);
+  i18n_string_object_update('basic_entity_plus_type', $basic_entity_plus_type);
 }
 
 /**
