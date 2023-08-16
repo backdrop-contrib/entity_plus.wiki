@@ -14,27 +14,29 @@
   chained usage for retrieving wrappers of entity properties, e.g. to get a
   node author's mail address one could use:
 
-     $wrapper = entity_metadata_wrapper('node', $node);
-     $wrapper->author->mail->value();
+```
+  $wrapper = entity_metadata_wrapper('node', $node);
+  $wrapper->author->mail->value();
+```
 
   To update the user's mail address one could use
 
-     $wrapper->author->mail->set('sepp@example.com');
+  `$wrapper->author->mail->set('sepp@example.com');`
 
-     or
+  or
 
-     $wrapper->author->mail = 'sepp@example.com';
+  `$wrapper->author->mail = 'sepp@example.com';`
 
   The wrappers always return the data as described in the property
   information, which may be retrieved directly via entity_plus_get_property_info()
   or from the wrapper:
 
-     $mail_info = $wrapper->author->mail->info();
+  `$mail_info = $wrapper->author->mail->info();`
 
   In order to force getting a textual value sanitized for output one can use,
   e.g.
 
-     $wrapper->title->value(array('sanitize' => TRUE));
+     `$wrapper->title->value(array('sanitize' => TRUE));`
 
   to get the sanitized node title. When a property is already returned
   sanitized by default, like the node body, one possibly wants to get the
@@ -43,10 +45,10 @@
   data the tags are stripped and HTML entities are decoded before the property
   is returned:
 
-     $wrapper->body->value->value(array('decode' => TRUE));
+     `$wrapper->body->value->value(array('decode' => TRUE));`
 
   That way one always gets the data as shown to the user. However if you
   really want to get the raw, unprocessed value, even for sanitized textual
   data, you can do so via:
 
-    $wrapper->body->value->raw();
+    `$wrapper->body->value->raw();`
