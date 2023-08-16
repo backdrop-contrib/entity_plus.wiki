@@ -1,7 +1,7 @@
 * This module introduces a unique place for metadata about entity properties:
-  hook_entity_property_info(), whereas hook_entity_property_info() may be
-  placed in your module's {YOUR_MODULE}.info.inc include file. For details
-  have a look at the API documentation, i.e. hook_entity_property_info() and
+  `hook_entity_property_info()`, whereas `hook_entity_property_info()` may be
+  placed in your module's `{YOUR_MODULE}.info.inc` include file. For details
+  have a look at the API documentation, i.e. `hook_entity_property_info()` and
   at http://drupal.org/node/878876.
 
 * The information about entity properties contains the data type and callbacks
