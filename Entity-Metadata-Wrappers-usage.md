@@ -52,3 +52,65 @@
   data, you can do so via:
 
     `$wrapper->body->value->raw();`
+
+## Additional examples of usage
+This is a copy-paste of a [forum question and answer](https://forum.backdropcms.org/forum/entity-metadata-wrappers-usage-questions).
+
+
+
+<blockquote>1. What does it return if a field value isn't set?</blockquote>
+
+<p>Running <code class="php">$wrapper-&gt;field_my_field-&gt;value()</code> returns empty if the field has cardinality == 1, or an empty array if the cardinality &gt; 1 or unlimited.&nbsp;</p>
+
+<p>If you try to run&nbsp;<code class="php">$wrapper-&gt;field_my_field-&gt;value()</code> and the field doesn't exist in the node or entity, then you get a fatal error. So, if you are not sure if the field exists, it's a good idea to do <code class="php">if(isset($wrapper-&gt;field_my_field)) {}</code>&nbsp;isset will check if the field exists in the entity.</p>
+
+<blockquote>2. How to set values for multivalued fields? Looking at the return value for such a field (as an array) I am wondering if I can just assign the array value to it, like this: <code>$wrapper-&gt;field_name = $my_array;</code></blockquote>
+
+<p>Yes, you can do that. The array contains the values for each item of a multivalue field. Or you can do this:</p>
+
+<p><code>$wrapper-&gt;field_name[$delta] = $my_value;</code></p>
+
+<p>Where $delta is the delta of the multivalue field. BTW, to get the value you can also do&nbsp;<code>$wrapper-&gt;field_name[$delta]-&gt;value()</code> and you'll get the value stored in that delta.</p>
+
+<blockquote>3. How about for entity reference (taxonomy) fields? In this case, would I be assigning to something like this: <code>$wrapper-&gt;field_name-&gt;tid = $my_value;</code></blockquote>
+
+<p>No. The beauty of EMW is that you don't need to worry about the column name (tid), so the right way is:</p>
+
+<p><code>$wrapper-&gt;field_term_reference = $my_value;</code></p>
+
+<p>Where <code>$my_value&nbsp;</code>is the TID (numerical). But you can also assign a fully loaded term! So this would work too:</p>
+
+<pre class="php">
+$term = taxonomy_term_load(2);
+$wrapper-&gt;field_term_reference = $term;</pre>
+
+<p>Same thing for entity reference fields.</p>
+
+<blockquote>4. And what if the entity reference field in #3 can have multiple values?</blockquote>
+
+<p>If it's a multivalue entity reference, you can do, for example:</p>
+
+<pre class="php">
+$target_ids = array(2, 4, 8);
+$wrapper-&gt;field_entity_references = $target_ids;</pre>
+
+<p>OR</p>
+
+<pre class="php">
+$wrapper-&gt;field_entity_references[0] = 2;
+$wrapper-&gt;field_entity_references[1] = 4;
+$wrapper-&gt;field_entity_references[2] = 8;</pre>
+
+<p>Or even assign a fully loaded array of entities instead of the entity IDs.</p>
+
+<blockquote>Plus, do I need to check that the new value is not a duplicate?</blockquote>
+
+<p>Yes, you do. I often do this</p>
+
+<pre class="php">
+$target_ids = $wrapper-&gt;field_entity_references-&gt;raw(); // the method "raw()" will give me an array of target IDs, rather than an array of fully loaded entities
+$target_ids[] = $my_new_value;
+$target_ids = array_unique($target_ids); // This will assure there are no duplicate ids.
+$wrapper-&gt;field_entity_references = $target_ids;</pre>
+
+<p>&nbsp;</p>
